@@ -1,0 +1,31 @@
+anthropic_api_key_env: ANTHROPIC_API_KEY   # name of the env var holding the key
+ollama_host: http://localhost:11434
+
+# The model whose evidence the human annotators score from.
+primary_model: sonnet
+
+models:
+  sonnet:
+    provider: anthropic
+    model: claude-sonnet-4-6      # confirm the current string at docs.claude.com
+    max_context_chars: 600000     # large enough to send a whole paper as one chunk
+    max_output_tokens: 8000
+  qwen3:
+    provider: ollama
+    model: qwen3:14b              # Alibaba, Apache 2.0; ~9 GB at Q4, room for long context on 24 GB
+    num_ctx: 32768                # input window Ollama allocates; MUST be set or input is truncated
+    max_context_chars: 100000     # ~25k tokens; keeps a whole paper in one chunk for most papers
+    max_output_tokens: 4000
+  gemma3:
+    provider: ollama
+    model: gemma3:12b             # Google; long context; 
+    num_ctx: 32768
+    max_context_chars: 100000
+    max_output_tokens: 4000
+
+chunk_overlap_chars: 600
+
+paths:
+  papers_csv: data/papers.csv
+  pdf_dir: data/papers            # folder of PDFs named by sanitized DOI ("/" -> "_")
+  out_dir: outputs

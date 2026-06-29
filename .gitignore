@@ -1,0 +1,13 @@
+# Do not commit copyrighted source PDFs
+data/
+
+# Local config and secrets
+.env
+
+# Bulky raw model dumps 
+outputs/raw/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
