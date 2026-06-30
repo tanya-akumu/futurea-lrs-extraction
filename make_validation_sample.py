@@ -1,9 +1,10 @@
 """Draw a random validation subsample and write a blank full-text scoring sheet.
 
-An annotator fills score_fulltext by reading each full PDF, attribute by attribute,
-WITHOUT looking at the model-retrieved evidence. Comparing these scores with the
-pipeline's scores measures whether retrieval missed evidence (recall), which the
-main pipeline cannot check on itself.
+Each sampled paper is written as one row. The 18 rubric attributes are expanded
+across columns so an annotator can fill score/evidence/notes by reading each full
+PDF, WITHOUT looking at the model-retrieved evidence. Comparing these scores with
+the pipeline's scores measures whether retrieval missed evidence (recall), which
+the main pipeline cannot check on itself.
 
 Usage:
   python make_validation_sample.py --config config.yaml --n 30 --seed 42
@@ -15,6 +16,58 @@ import argparse
 import yaml
 import pandas as pd
 from rubric import RUBRIC
+
+
+BASE_COLS = ["paper_id", "doi", "first_author_year", "title"]
+
+
+def excel_column_name(index):
+    name = ""
+    while index:
+        index, remainder = divmod(index - 1, 26)
+        name = chr(65 + remainder) + name
+    return name
+
+
+def score_sum_formula(csv_row_number, cols):
+    score_cells = [
+        f"{excel_column_name(cols.index(f'score_{attr_id}') + 1)}{csv_row_number}"
+        for attr_id, _principle, _attr_name, _criterion in RUBRIC
+    ]
+    return f"=SUM({','.join(score_cells)})"
+
+
+def make_wide_validation_rows(sample):
+    cols = validation_columns(include_score_sum=False)
+    rows = []
+    for row_index, (_, paper) in enumerate(sample.iterrows(), start=2):
+        row = {col: paper[col] if col in sample.columns else "" for col in BASE_COLS}
+        for attr_id, _principle, attr_name, _criterion in RUBRIC:
+            row[f"attr_{attr_id}"] = attr_id
+            row[f"attr_name_{attr_id}"] = attr_name
+            row[f"evidence_{attr_id}"] = ""
+            row[f"locations_{attr_id}"] = ""
+            row[f"score_{attr_id}"] = ""
+            row[f"notes_{attr_id}"] = ""
+        row["score_sum"] = score_sum_formula(row_index, cols)
+        rows.append(row)
+    return rows
+
+
+def validation_columns(include_score_sum=True, base_cols=None):
+    cols = (base_cols or BASE_COLS).copy()
+    for attr_id, _principle, _attr_name, _criterion in RUBRIC:
+        cols.extend([
+            f"attr_{attr_id}",
+            f"attr_name_{attr_id}",
+            f"evidence_{attr_id}",
+            f"locations_{attr_id}",
+            f"score_{attr_id}",
+            f"notes_{attr_id}",
+        ])
+    if include_score_sum:
+        cols.append("score_sum")
+    return cols
 
 
 def run():
@@ -40,23 +93,15 @@ def run():
     else:
         sample = papers.sample(min(args.n, len(papers)), random_state=args.seed)
 
-    rows = []
-    for _, p in sample.iterrows():
-        for i, _prin, name, _crit in RUBRIC:
-            rows.append({
-                "paper_id": p["paper_id"],
-                "first_author_year": p.get("first_author_year", ""),
-                "attr_id": i,
-                "attr_name": name,
-                "score_fulltext": "",
-                "notes": "",
-            })
-
-    path = os.path.join(out_dir, "validation_blank.csv")
-    pd.DataFrame(rows).to_csv(path, index=False)
+    path = os.path.join(out_dir, "manual_extraction_sample.csv")
+    rows = make_wide_validation_rows(sample)
+    pd.DataFrame(rows, columns=validation_columns()).to_csv(path, index=False)
     ids = ", ".join(str(x) for x in sorted(sample["paper_id"]))
     print(f"Sampled {len(sample)} papers (seed {args.seed}): {ids}")
-    print(f"Wrote {path}. Fill score_fulltext (0/1) from the full PDFs, blind to the model evidence.")
+    print(
+        f"Wrote {path}. Fill score_1 through score_{len(RUBRIC)} (0/1) from the "
+        "full PDFs in data/papers, blind to the model evidence. score_sum is the sum of those scores."
+    )
 
 
 if __name__ == "__main__":
