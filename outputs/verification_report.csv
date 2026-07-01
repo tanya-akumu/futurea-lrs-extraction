@@ -1,0 +1,2 @@
+model,model_string,n_papers,n_quotes_returned,n_quotes_verified,verified_rate
+sonnet,claude-sonnet-4-6,175,2595,2377,0.916

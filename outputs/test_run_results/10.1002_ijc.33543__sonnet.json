@@ -1,0 +1,233 @@
+{
+  "paper_id": 3,
+  "doi": "10.1002/ijc.33543",
+  "first_author_year": "hunt_2021",
+  "title": "Cervical lesion assessment using real-time microendoscopy image analysis in Brazil: The CLARA study",
+  "model": "sonnet",
+  "model_string": "claude-sonnet-4-6",
+  "source_files": [
+    "10.1002_ijc.33543.pdf",
+    "10.1002_ijc.33543_suppl.pdf"
+  ],
+  "n_chunks": 1,
+  "extraction_timestamp": "2026-06-30T17:13:46.045049+00:00",
+  "attributes": {
+    "1": {
+      "principle": "Fairness",
+      "name": "Reported data attributes",
+      "evidence": [
+        "Table 1 summarizes the age, cytology and HPV results, and final histopathology diagnosis for the 1486 subjects included in the analysis. The mean age of participants was 40.0 years old (SD = 12.1)"
+      ],
+      "locations": [
+        "10.1002_ijc.33543.pdf:p5"
+      ],
+      "n_returned": 1,
+      "n_verified": 1,
+      "model_score_provisional": 1
+    },
+    "2": {
+      "principle": "Fairness",
+      "name": "Subgroup performance check",
+      "evidence": [
+        "Analysis of diagnostic performance for both older and younger age groups was also performed, including a nonparametric test for trend (Supplementary Figure 2). Sensitivity of colposcopy decreased with increasing age (P = .02), whereas the performance of HRME was less age dependent (P = .76)."
+      ],
+      "locations": [
+        "10.1002_ijc.33543.pdf:p7"
+      ],
+      "n_returned": 1,
+      "n_verified": 1,
+      "model_score_provisional": 1
+    },
+    "3": {
+      "principle": "Universality",
+      "name": "Training-data representativeness",
+      "evidence": [
+        "Potential subjects were identified through a regional screening program operated by BCH.",
+        "Barretos Cancer Hospital (BCH) in S~ao Paulo state has implemented innovative mobile screening programs to reach women living in rural areas"
+      ],
+      "locations": [
+        "10.1002_ijc.33543.pdf:p2"
+      ],
+      "n_returned": 2,
+      "n_verified": 2,
+      "model_score_provisional": 1
+    },
+    "4": {
+      "principle": "Universality",
+      "name": "External validation",
+      "evidence": [],
+      "locations": [],
+      "n_returned": 0,
+      "n_verified": 0,
+      "model_score_provisional": 0
+    },
+    "5": {
+      "principle": "Universality",
+      "name": "Local adaptation",
+      "evidence": [],
+      "locations": [],
+      "n_returned": 0,
+      "n_verified": 0,
+      "model_score_provisional": 0
+    },
+    "6": {
+      "principle": "Traceability",
+      "name": "Method transparency",
+      "evidence": [
+        "The multi-task CNN model utilized the architecture proposed by Mehta et al. to perform joint segmentation and classification of histopathology images.26 The multi-task CNN was trained in two-stages: (a) optimization of nuclear segmentation on a pixel-by-pixel basis and (b) optimization of image classification accuracy (<CIN2 vs CIN2+)."
+      ],
+      "locations": [
+        "10.1002_ijc.33543.pdf:p5"
+      ],
+      "n_returned": 1,
+      "n_verified": 1,
+      "model_score_provisional": 0
+    },
+    "7": {
+      "principle": "Traceability",
+      "name": "Data and ethics reporting",
+      "evidence": [
+        "Our study was approved by the BCH Ethics Research Committee, the Brazilian National Ethics Research Commission/CONEP (CAAE: 61743416.1.0000.5437) and the Institutional Review Boards of Rice University (ID#2017-293) and The University of Texas MD Anderson Cancer Center (ID#2017-0096). Written informed consent was obtained from all participants. The protocol was registered at ClinicalTrials.gov (NCT03195218)."
+      ],
+      "locations": [
+        "10.1002_ijc.33543.pdf:p2"
+      ],
+      "n_returned": 1,
+      "n_verified": 1,
+      "model_score_provisional": 1
+    },
+    "8": {
+      "principle": "Traceability",
+      "name": "Open release",
+      "evidence": [
+        "The data that support the findings of this study are available from the corresponding author upon reasonable request through a data-sharing agreement"
+      ],
+      "locations": [
+        "10.1002_ijc.33543.pdf:p10"
+      ],
+      "n_returned": 1,
+      "n_verified": 1,
+      "model_score_provisional": 0
+    },
+    "9": {
+      "principle": "Usability",
+      "name": "End-user identified",
+      "evidence": [
+        "The usability of the HRME system by nonspecialists and with mobile colposcopy has been demonstrated in other low-resource settings including El Salvador (general practitioner doctor) and the Rio Grande Valley along the Texas-Mexico border (nurse practitioner and physician assistant)."
+      ],
+      "locations": [
+        "10.1002_ijc.33543.pdf:p9"
+      ],
+      "n_returned": 1,
+      "n_verified": 1,
+      "model_score_provisional": 1
+    },
+    "10": {
+      "principle": "Usability",
+      "name": "End-user involved",
+      "evidence": [],
+      "locations": [],
+      "n_returned": 0,
+      "n_verified": 0,
+      "model_score_provisional": 0
+    },
+    "11": {
+      "principle": "Usability",
+      "name": "Intended use specified",
+      "evidence": [
+        "HRME may be a viable alternative to colposcopy and biopsy for low-resource healthcare settings, providing a point-of-care diagnosis and allowing for immediate treatment of precancerous cervical lesions."
+      ],
+      "locations": [
+        "10.1002_ijc.33543.pdf:p10"
+      ],
+      "n_returned": 1,
+      "n_verified": 1,
+      "model_score_provisional": 1
+    },
+    "12": {
+      "principle": "Usability",
+      "name": "Use tested in context",
+      "evidence": [],
+      "locations": [],
+      "n_returned": 0,
+      "n_verified": 0,
+      "model_score_provisional": 0
+    },
+    "13": {
+      "principle": "Usability",
+      "name": "Addresses an unmet need",
+      "evidence": [
+        "The clinical and infrastructural resource requirements of colposcopy and biopsy remain prohibitive in low- and middle-income countries.31,32",
+        "over one-third of women with abnormal screening tests did not return for their follow-up visit when referred for colposcopy in a previous study at BCH."
+      ],
+      "locations": [
+        "10.1002_ijc.33543.pdf:p10",
+        "10.1002_ijc.33543.pdf:p2"
+      ],
+      "n_returned": 2,
+      "n_verified": 2,
+      "model_score_provisional": 1
+    },
+    "14": {
+      "principle": "Robustness",
+      "name": "Real-world variation tested",
+      "evidence": [
+        "Additionally, the colposcopy device utilized was not standardized for all patients (approximately 25% of patients underwent colposcopy with the MobileODT system)."
+      ],
+      "locations": [
+        "10.1002_ijc.33543.pdf:p9"
+      ],
+      "n_returned": 1,
+      "n_verified": 1,
+      "model_score_provisional": 1
+    },
+    "15": {
+      "principle": "Explainability",
+      "name": "Explanation provided",
+      "evidence": [
+        "Figure 6 shows three examples of HRME images from different tissue types. Figure 6A shows an image of colposcopically normal squamous epithelium; the image shows small, round, uniform nuclei throughout the field of view as is characteristic for normal, squamous cervical tissue."
+      ],
+      "locations": [
+        "10.1002_ijc.33543.pdf:p9"
+      ],
+      "n_returned": 1,
+      "n_verified": 1,
+      "model_score_provisional": 1
+    },
+    "16": {
+      "principle": "Explainability",
+      "name": "Explanation checked with users",
+      "evidence": [],
+      "locations": [],
+      "n_returned": 0,
+      "n_verified": 0,
+      "model_score_provisional": 0
+    },
+    "17": {
+      "principle": "General",
+      "name": "Computational viability",
+      "evidence": [
+        "The current cost of goods for the HRME is US$ 1500/unit with an additional US$ 745 per optical probe."
+      ],
+      "locations": [
+        "10.1002_ijc.33543.pdf:p3"
+      ],
+      "n_returned": 1,
+      "n_verified": 1,
+      "model_score_provisional": 1
+    },
+    "18": {
+      "principle": "General",
+      "name": "Local involvement",
+      "evidence": [
+        "All diagnostic exams and study procedures were performed by one of three study colposcopists in the Cancer Prevention Department at BCH (Figure 1). All three had prior experience using HRME for diagnostic assessment of the uterine cervix."
+      ],
+      "locations": [
+        "10.1002_ijc.33543.pdf:p3"
+      ],
+      "n_returned": 1,
+      "n_verified": 1,
+      "model_score_provisional": 1
+    }
+  }
+}

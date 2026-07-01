@@ -1,0 +1,252 @@
+{
+  "paper_id": 2,
+  "doi": "10.1038/s41591-021-01384-9",
+  "first_author_year": "turbe_2021",
+  "title": "Deep learning of HIV field-based rapid tests",
+  "model": "sonnet",
+  "model_string": "claude-sonnet-4-6",
+  "source_files": [
+    "10.1038_s41591-021-01384-9.pdf",
+    "10.1038_s41591-021-01384-9_suppl.pdf"
+  ],
+  "n_chunks": 1,
+  "extraction_timestamp": "2026-06-30T17:13:21.642734+00:00",
+  "attributes": {
+    "1": {
+      "principle": "Fairness",
+      "name": "Reported data attributes",
+      "evidence": [
+        "Eligible participants were all individuals aged 15 years and older and resident within the geographic boundaries of the Africa Health Research Institute (AHRI) population intervention program surveillance area",
+        "The original RDT images library was collected in rural South Africa by a team of 60 fieldworkers between 2017 and 2019.",
+        "11,374 photographs of HIV RDT were captured by >60 fieldworkers using Samsung tablets (SM-P585, 8-megapixel camera, f1/9 with autofocus capability)"
+      ],
+      "locations": [
+        "10.1038_s41591-021-01384-9.pdf:p2",
+        "10.1038_s41591-021-01384-9.pdf:p7"
+      ],
+      "n_returned": 3,
+      "n_verified": 3,
+      "model_score_provisional": 0
+    },
+    "2": {
+      "principle": "Fairness",
+      "name": "Subgroup performance check",
+      "evidence": [],
+      "locations": [],
+      "n_returned": 0,
+      "n_verified": 0,
+      "model_score_provisional": 0
+    },
+    "3": {
+      "principle": "Universality",
+      "name": "Training-data representativeness",
+      "evidence": [
+        "The original RDT images library was collected in rural South Africa by a team of 60 fieldworkers between 2017 and 2019. AHRI fieldworkers survey a population of 170,000 people in rural KwaZulu-Natal."
+      ],
+      "locations": [
+        "10.1038_s41591-021-01384-9.pdf:p7"
+      ],
+      "n_returned": 1,
+      "n_verified": 1,
+      "model_score_provisional": 1
+    },
+    "4": {
+      "principle": "Universality",
+      "name": "External validation",
+      "evidence": [
+        "We then conducted a field pilot study in rural South Africa to assess the performance of our mHealth system compared to visual interpretation, with a range of end users having varying levels of training"
+      ],
+      "locations": [
+        "10.1038_s41591-021-01384-9.pdf:p3"
+      ],
+      "n_returned": 1,
+      "n_verified": 1,
+      "model_score_provisional": 0
+    },
+    "5": {
+      "principle": "Universality",
+      "name": "Local adaptation",
+      "evidence": [],
+      "locations": [],
+      "n_returned": 0,
+      "n_verified": 0,
+      "model_score_provisional": 0
+    },
+    "6": {
+      "principle": "Traceability",
+      "name": "Method transparency",
+      "evidence": [
+        "We investigated different common classification methods in use for clinical diagnostics (support vector machine36 (SVM) and convolutional neural networks (CNNs)), including three different CNN architectures (ResNet50 (ref. 37), MobileNetV2 (refs. 38,39) and MobileNetV3 (ref. 40), and found MobileNetV2 the most appropriate for our task",
+        "Each dataset (one for each type of HIV RDT) was randomly divided into ten equal folds. Using the leave-one-out method, ten classifiers were trained using nine folds as the training set (further randomly divided into 80% training and 20% validation). To account for imbalanced datasets (roughly 13:1 negative:positive ratio), we forced every batch during training to contain 50% positive images and 50% negative images using random sampling.",
+        "All training and evaluation were conducted using the scikit-learn and Tensorflow libraries in Python."
+      ],
+      "locations": [
+        "10.1038_s41591-021-01384-9.pdf:p3",
+        "10.1038_s41591-021-01384-9.pdf:p7"
+      ],
+      "n_returned": 3,
+      "n_verified": 3,
+      "model_score_provisional": 0
+    },
+    "7": {
+      "principle": "Traceability",
+      "name": "Data and ethics reporting",
+      "evidence": [
+        "Ethical approval for the demographic surveillance study was granted by the Biomedical Research Ethics Committee of the University of KwaZulu-Natal, South Africa (no. BE435/17). Separate informed consent was required for the main household survey, the HIV sero-survey, the HIV point of care test and photographs of the HIV test."
+      ],
+      "locations": [
+        "10.1038_s41591-021-01384-9.pdf:p7"
+      ],
+      "n_returned": 1,
+      "n_verified": 1,
+      "model_score_provisional": 1
+    },
+    "8": {
+      "principle": "Traceability",
+      "name": "Open release",
+      "evidence": [
+        "Custom code used in this study is available at the public repository https://xip.uclb.com/product/classify_ai.",
+        "The datasets generated during and/or analyzed during the current study are available from the AHRI data repository https://doi.org/10.23664/AHRI.M-AFRICA.2019.V1."
+      ],
+      "locations": [
+        "10.1038_s41591-021-01384-9.pdf:p8"
+      ],
+      "n_returned": 2,
+      "n_verified": 2,
+      "model_score_provisional": 1
+    },
+    "9": {
+      "principle": "Usability",
+      "name": "End-user identified",
+      "evidence": [
+        "Our findings are based on HIV testing decision support for fieldworkers, nurses and community health workers, but in future could be applicable to decision support for self-testing."
+      ],
+      "locations": [
+        "10.1038_s41591-021-01384-9.pdf:p5"
+      ],
+      "n_returned": 1,
+      "n_verified": 1,
+      "model_score_provisional": 1
+    },
+    "10": {
+      "principle": "Usability",
+      "name": "End-user involved",
+      "evidence": [
+        "A standard operating procedure (SOP) on how to capture the image was cocreated and optimized with the team of fieldworkers",
+        "Together with end users, we optimized the design to maximize the simplicity of the process to make our mHealth system accessible to end users with a broad range of digital literacy.",
+        "The 3 seconds press feature was implemented as a result of consultation with end users in the optimisation phase of the app development."
+      ],
+      "locations": [
+        "10.1038_s41591-021-01384-9.pdf:p10",
+        "10.1038_s41591-021-01384-9.pdf:p7"
+      ],
+      "n_returned": 3,
+      "n_verified": 3,
+      "model_score_provisional": 1
+    },
+    "11": {
+      "principle": "Usability",
+      "name": "Intended use specified",
+      "evidence": [
+        "We explore the potential of deep learning algorithms to classify field-based RDT images as either positive or negative, focusing on HIV as an exemplar and piloting at scale in population 'test beds' in KwaZulu-Natal, typical of semi-rural settings in subSaharan Africa.",
+        "Our findings are based on HIV testing decision support for fieldworkers, nurses and community health workers"
+      ],
+      "locations": [
+        "10.1038_s41591-021-01384-9.pdf:p2",
+        "10.1038_s41591-021-01384-9.pdf:p5"
+      ],
+      "n_returned": 2,
+      "n_verified": 2,
+      "model_score_provisional": 1
+    },
+    "12": {
+      "principle": "Usability",
+      "name": "Use tested in context",
+      "evidence": [
+        "We then conducted a field pilot study in rural South Africa to assess the performance of our mHealth system compared to visual interpretation, with a range of end users having varying levels of training (Methods). Five participants (two nurses and three newly trained community health workers) were each asked to give their interpretation of 40 HIV RDTs and to acquire a photograph of the RDT via the application."
+      ],
+      "locations": [
+        "10.1038_s41591-021-01384-9.pdf:p3"
+      ],
+      "n_returned": 1,
+      "n_verified": 1,
+      "model_score_provisional": 1
+    },
+    "13": {
+      "principle": "Usability",
+      "name": "Addresses an unmet need",
+      "evidence": [
+        "Given that >100 million HIV tests are performed annually, even a small improvement in quality assurance could impact the lives of millions of people by reducing the risk of FP and FN.",
+        "there is a general lack of large real-world datasets available to successfully train deep learning classifiers, particularly from low- and middle-income countries."
+      ],
+      "locations": [
+        "10.1038_s41591-021-01384-9.pdf:p2",
+        "10.1038_s41591-021-01384-9.pdf:p5"
+      ],
+      "n_returned": 2,
+      "n_verified": 2,
+      "model_score_provisional": 1
+    },
+    "14": {
+      "principle": "Robustness",
+      "name": "Real-world variation tested",
+      "evidence": [
+        "Figure 2c shows a snapshot of the very diverse real-world field conditions where the images were captured (indoors, outdoors, in the shade and in direct sunlight).",
+        "concerns about the potential uniformity of images (for example, focus and tilt), harsh environmental factors such as lighting (for example, brightness and shadowing), and the variety of test types."
+      ],
+      "locations": [
+        "10.1038_s41591-021-01384-9.pdf:p2",
+        "10.1038_s41591-021-01384-9.pdf:p3"
+      ],
+      "n_returned": 2,
+      "n_verified": 2,
+      "model_score_provisional": 1
+    },
+    "15": {
+      "principle": "Explainability",
+      "name": "Explanation provided",
+      "evidence": [],
+      "locations": [],
+      "n_returned": 0,
+      "n_verified": 0,
+      "model_score_provisional": 0
+    },
+    "16": {
+      "principle": "Explainability",
+      "name": "Explanation checked with users",
+      "evidence": [],
+      "locations": [],
+      "n_returned": 0,
+      "n_verified": 0,
+      "model_score_provisional": 0
+    },
+    "17": {
+      "principle": "General",
+      "name": "Computational viability",
+      "evidence": [
+        "Although images were analyzed on a secure server, future analysis could be on-device and thus overcome the need to upload images."
+      ],
+      "locations": [
+        "10.1038_s41591-021-01384-9.pdf:p5"
+      ],
+      "n_returned": 2,
+      "n_verified": 1,
+      "model_score_provisional": 0
+    },
+    "18": {
+      "principle": "General",
+      "name": "Local involvement",
+      "evidence": [
+        "V.T., C.H., T. Mngomezulu, N.D. and T. Mhlongo collected field data.",
+        "We thank the community of the uMkhanyakude district and the study participants, as well as the AHRI team of fieldworkers and their supervisors.",
+        "The field pilot study took place at the AHRI rural site in the heart of the community (Mtubatuba, KwaZulu-Natal) under lighting conditions identical to those under which the mHealth system is intended to be used."
+      ],
+      "locations": [
+        "10.1038_s41591-021-01384-9.pdf:p8"
+      ],
+      "n_returned": 3,
+      "n_verified": 3,
+      "model_score_provisional": 1
+    }
+  }
+}
